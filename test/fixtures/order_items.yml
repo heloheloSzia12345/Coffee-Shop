@@ -1,13 +1,17 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  order: one
-  product: one
+cart_item_one:
+  order: anna_cart
+  product: cappuccino
   quantity: 1
-  unit_price: 1
+  unit_price: 500
 
-two:
-  order: two
-  product: two
+completed_item_one:
+  order: anna_completed
+  product: cappuccino
   quantity: 1
-  unit_price: 1
+  unit_price: 500
+
+completed_item_two:
+  order: anna_completed
+  product: latte
+  quantity: 1
+  unit_price: 600

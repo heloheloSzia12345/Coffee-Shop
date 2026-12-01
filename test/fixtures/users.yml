@@ -1,21 +1,21 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+<% SALT = 'teszt_salt_123456' %>
 
-one:
-  name: MyString
-  email: MyString
-  encrypted_password: MyString
-  salt: MyString
-  phone: MyString
-  birth_date: 2026-11-09
-  bio: MyText
-  points: 1
+anna:
+  name: Kovács Anna
+  email: anna@example.com
+  salt: <%= SALT %>
+  encrypted_password: <%= User.encrypt('titok', SALT) %>
+  phone: "+36 30 123 4567"
+  birth_date: 1998-05-12
+  bio: "Kávérajongó tesztfelhasználó"
+  points: 10
 
-two:
-  name: MyString
-  email: MyString
-  encrypted_password: MyString
-  salt: MyString
-  phone: MyString
-  birth_date: 2026-11-09
-  bio: MyText
-  points: 1
+bela:
+  name: Nagy Béla
+  email: bela@example.com
+  salt: <%= SALT %>
+  encrypted_password: <%= User.encrypt('jelszo123', SALT) %>
+  phone: "+36 20 987 6543"
+  birth_date: 1995-03-20
+  bio: "Espresso kedvelő"
+  points: 3
