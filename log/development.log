@@ -1,0 +1,44 @@
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mActiveRecord::SchemaMigration Load (1.6ms)[0m  [1m[34mSELECT `schema_migrations`.`version` FROM `schema_migrations` ORDER BY `schema_migrations`.`version` ASC /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'environment' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1 /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT `schema_migrations`.`version` FROM `schema_migrations` ORDER BY `schema_migrations`.`version` ASC /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'environment' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1 /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT `schema_migrations`.`version` FROM `schema_migrations` ORDER BY `schema_migrations`.`version` ASC /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'environment' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1 /*application='CoffeeShop'*/[0m
+  [1m[35m (13.1ms)[0m  [1m[35mDROP DATABASE IF EXISTS `coffee_shop_test` /*application='CoffeeShop'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE DATABASE `coffee_shop_test` DEFAULT CHARACTER SET `utf8mb4` /*application='CoffeeShop'*/[0m
+  [1m[35m (11.9ms)[0m  [1m[35mDROP TABLE IF EXISTS `order_items` CASCADE /*application='CoffeeShop'*/[0m
+  [1m[35m (21.1ms)[0m  [1m[35mCREATE TABLE `order_items` (`id` bigint NOT NULL AUTO_INCREMENT PRIMARY KEY, `order_id` bigint NOT NULL, `product_id` bigint NOT NULL, `quantity` int, `unit_price` int, `created_at` datetime(6) NOT NULL, `updated_at` datetime(6) NOT NULL, INDEX `index_order_items_on_order_id` (`order_id`), INDEX `index_order_items_on_product_id` (`product_id`)) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci /*application='CoffeeShop'*/[0m
+  [1m[35m (7.0ms)[0m  [1m[35mDROP TABLE IF EXISTS `orders` CASCADE /*application='CoffeeShop'*/[0m
+  [1m[35m (14.9ms)[0m  [1m[35mCREATE TABLE `orders` (`id` bigint NOT NULL AUTO_INCREMENT PRIMARY KEY, `user_id` bigint NOT NULL, `order_number` varchar(255), `total_price` int, `discount` int, `notes` text, `payment_method` varchar(255), `estimated_time` varchar(255), `created_at` datetime(6) NOT NULL, `updated_at` datetime(6) NOT NULL, `status` varchar(255), INDEX `index_orders_on_user_id` (`user_id`)) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci /*application='CoffeeShop'*/[0m
+  [1m[35m (6.4ms)[0m  [1m[35mDROP TABLE IF EXISTS `products` CASCADE /*application='CoffeeShop'*/[0m
+  [1m[35m (12.2ms)[0m  [1m[35mCREATE TABLE `products` (`id` bigint NOT NULL AUTO_INCREMENT PRIMARY KEY, `name` varchar(255), `price` int, `category` varchar(255), `created_at` datetime(6) NOT NULL, `updated_at` datetime(6) NOT NULL) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci /*application='CoffeeShop'*/[0m
+  [1m[35m (7.2ms)[0m  [1m[35mDROP TABLE IF EXISTS `users` CASCADE /*application='CoffeeShop'*/[0m
+  [1m[35m (9.4ms)[0m  [1m[35mCREATE TABLE `users` (`id` bigint NOT NULL AUTO_INCREMENT PRIMARY KEY, `name` varchar(255), `email` varchar(255), `encrypted_password` varchar(255), `salt` varchar(255), `phone` varchar(255), `birth_date` date, `bio` text, `points` int, `created_at` datetime(6) NOT NULL, `updated_at` datetime(6) NOT NULL) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci /*application='CoffeeShop'*/[0m
+  [1m[35m (34.1ms)[0m  [1m[35mALTER TABLE `order_items` ADD CONSTRAINT `fk_rails_e3cb28f071`
+FOREIGN KEY (`order_id`)
+  REFERENCES `orders` (`id`)
+ /*application='CoffeeShop'*/[0m
+  [1m[35m (35.1ms)[0m  [1m[35mALTER TABLE `order_items` ADD CONSTRAINT `fk_rails_f1a29ddd47`
+FOREIGN KEY (`product_id`)
+  REFERENCES `products` (`id`)
+ /*application='CoffeeShop'*/[0m
+  [1m[35m (32.4ms)[0m  [1m[35mALTER TABLE `orders` ADD CONSTRAINT `fk_rails_f868b47f6a`
+FOREIGN KEY (`user_id`)
+  REFERENCES `users` (`id`)
+ /*application='CoffeeShop'*/[0m
+  [1m[35m (10.1ms)[0m  [1m[35mCREATE TABLE `schema_migrations` (`version` varchar(255) NOT NULL PRIMARY KEY) /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT `schema_migrations`.`version` FROM `schema_migrations` ORDER BY `schema_migrations`.`version` ASC /*application='CoffeeShop'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[32mINSERT INTO `schema_migrations` (version) VALUES (20261122101659) /*application='CoffeeShop'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[32mINSERT INTO `schema_migrations` (version) VALUES
+(20261109180601),
+(20261109180545),
+(20261109180525),
+(20261109180429); /*application='CoffeeShop'*/[0m
+  [1m[35m (10.4ms)[0m  [1m[35mCREATE TABLE `ar_internal_metadata` (`key` varchar(255) NOT NULL PRIMARY KEY, `value` varchar(255), `created_at` datetime(6) NOT NULL, `updated_at` datetime(6) NOT NULL) /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'environment' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1 /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (3.4ms)[0m  [1m[32mINSERT INTO `ar_internal_metadata` (`key`, `value`, `created_at`, `updated_at`) VALUES ('environment', 'development', '2026-12-01 16:42:11.939145', '2026-12-01 16:42:11.939148') RETURNING `key` /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'environment' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1 /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (2.4ms)[0m  [1m[33mUPDATE `ar_internal_metadata` SET `ar_internal_metadata`.`value` = 'test', `ar_internal_metadata`.`updated_at` = '2026-12-01 16:42:11.945430' WHERE `ar_internal_metadata`.`key` = 'environment' /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'schema_sha1' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1 /*application='CoffeeShop'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (2.5ms)[0m  [1m[32mINSERT INTO `ar_internal_metadata` (`key`, `value`, `created_at`, `updated_at`) VALUES ('schema_sha1', '82c08ac4d9f57c41cc038774f0f197fa6389df93', '2026-12-01 16:42:11.949622', '2026-12-01 16:42:11.949624') RETURNING `key` /*application='CoffeeShop'*/[0m

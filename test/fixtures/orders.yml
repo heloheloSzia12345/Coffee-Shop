@@ -1,19 +1,19 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+anna_cart:
+  user: anna
+  order_number: "#FMK-TEST-001"
+  status: cart
+  discount: 0
+  notes: "Teszt kosár"
+  payment_method: Készpénz
+  estimated_time: "15-20 perc"
+  total_price: 500
 
-one:
-  user: one
-  order_number: MyString
-  total_price: 1
-  discount: 1
-  notes: MyText
-  payment_method: MyString
-  estimated_time: MyString
-
-two:
-  user: two
-  order_number: MyString
-  total_price: 1
-  discount: 1
-  notes: MyText
-  payment_method: MyString
-  estimated_time: MyString
+anna_completed:
+  user: anna
+  order_number: "#FMK-TEST-002"
+  status: completed
+  discount: 0
+  notes: "Kevés cukorral"
+  payment_method: Bankkártya
+  estimated_time: "15-20 perc"
+  total_price: 1100

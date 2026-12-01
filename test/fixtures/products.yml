@@ -1,11 +1,14 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+cappuccino:
+  name: Cappuccino
+  price: 500
+  category: Kávé
 
-one:
-  name: MyString
-  price: 1
-  category: MyString
+latte:
+  name: Latte
+  price: 600
+  category: Kávé
 
-two:
-  name: MyString
-  price: 1
-  category: MyString
+croissant:
+  name: Croissant
+  price: 800
+  category: Péksütemény
