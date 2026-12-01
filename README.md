@@ -1,24 +1,26 @@
-# README
+# Fekete Macska Kávézó (Coffee-Shop)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Ruby on Rails alapú webalkalmazás a Fekete Macska Kávézó törzsvendég-rendszeréhez és online rendelésfelvételéhez.
 
-Things you may want to cover:
+## Főbb funkciók
 
-* Ruby version
+* **Felhasználókezelés:** Regisztráció validációval, sózott SHA1 jelszótitkosítás, munkamenet (session) alapú be- és kijelentkezés, valamint személyes profil megtekintése.
+* **Ajánlatok és keresés:** Kávék és péksütemények listázása, valós idejű keresés és szűrés terméknév alapján.
+* **Kosár és rendeléskezelés:** Termékek kosárba helyezése, darabszám módosítása (`+` / `-`), fizetési mód (készpénz vagy bankkártya) és megjegyzés megadása, majd rendelési visszaigazolás generálása.
+* **Hűségpont-rendszer:** Minden leadott rendelés után +1 hűségpont jóváírása; 10 összegyűjtött pont esetén 500 Ft kedvezmény beváltható a kosárban.
+* **Beállítások és lokalizáció:** Kapcsolható sötét mód (`Dark mode`) és háromnyelvű felhasználói felület (**Magyar**, **English**, **Deutsch**).
 
-* System dependencies
+## Adatmodellek
 
-* Configuration
+* **User:** Felhasználói adatok, titkosított jelszó (`salt`, `encrypted_password`) és hűségpontok (`points`).
+* **Product:** Megvásárolható termékek neve, ára és kategóriája.
+* **Order:** Kosár (`status: "cart"`) és véglegesített rendelések (`status: "completed"`), kedvezmények, fizetési mód.
+* **OrderItem:** A rendelésekhez tartozó tételek mennyiséggel és egységárral.
 
-* Database creation
+## Telepítés és indítás
 
-* Database initialization
+Az alkalmazás **MySQL** adatbázist használ (`root` felhasználóval, üres jelszóval).
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+1. Függőségek telepítése:
+```bash
+bundle install
