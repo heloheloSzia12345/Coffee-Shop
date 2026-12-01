@@ -12,3 +12,102 @@ INSERT INTO `products` (`id`, `name`, `price`, `category`, `created_at`, `update
 INSERT INTO `users` (`id`, `name`, `email`, `encrypted_password`, `salt`, `phone`, `birth_date`, `bio`, `points`, `created_at`, `updated_at`) VALUES (559726263, 'Kovács Anna', 'anna@example.com', 'ce0ddb3e160be04d2410f2bf66737dc0d890576a', 'teszt_salt_123456', '+36 30 123 4567', '1998-05-12', 'Kávérajongó tesztfelhasználó', 10, '2026-12-01 16:42:45.284232', '2026-12-01 16:42:45.284232'), (227187770, 'Nagy Béla', 'bela@example.com', '05d015eec5bf150f4661394eded81aa38367e056', 'teszt_salt_123456', '+36 20 987 6543', '1995-03-20', 'Espresso kedvelő', 3, '2026-12-01 16:42:45.284232', '2026-12-01 16:42:45.284232')[0m
   [1m[35m (0.6ms)[0m  [1m[35mSET FOREIGN_KEY_CHECKS = 1[0m
   [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mCOMMIT[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM `ar_internal_metadata` WHERE `ar_internal_metadata`.`key` = 'schema_sha1' ORDER BY `ar_internal_metadata`.`key` ASC LIMIT 1[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT `schema_migrations`.`version` FROM `schema_migrations` ORDER BY `schema_migrations`.`version` ASC[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (1.2ms)[0m  [1m[34mSELECT @@FOREIGN_KEY_CHECKS[0m
+  [1m[35m (0.4ms)[0m  [1m[35mSET FOREIGN_KEY_CHECKS = 0[0m
+  [1m[36mFixtures Load (15.7ms)[0m  [1m[31mDELETE FROM `order_items`;
+DELETE FROM `orders`;
+DELETE FROM `products`;
+DELETE FROM `users`;
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `unit_price`, `created_at`, `updated_at`) VALUES (65450664, 552982329, 534839316, 1, 500, '2026-12-01 16:50:18.886264', '2026-12-01 16:50:18.886264'), (400643180, 816554656, 534839316, 1, 500, '2026-12-01 16:50:18.886264', '2026-12-01 16:50:18.886264'), (1011308800, 816554656, 1007228062, 1, 600, '2026-12-01 16:50:18.886264', '2026-12-01 16:50:18.886264');
+INSERT INTO `orders` (`id`, `user_id`, `order_number`, `total_price`, `discount`, `notes`, `payment_method`, `estimated_time`, `created_at`, `updated_at`, `status`) VALUES (552982329, 559726263, '#FMK-TEST-001', 500, 0, 'Teszt kosár', 'Készpénz', '15-20 perc', '2026-12-01 16:50:18.894195', '2026-12-01 16:50:18.894195', 'cart'), (816554656, 559726263, '#FMK-TEST-002', 1100, 0, 'Kevés cukorral', 'Bankkártya', '15-20 perc', '2026-12-01 16:50:18.894195', '2026-12-01 16:50:18.894195', 'completed');
+INSERT INTO `products` (`id`, `name`, `price`, `category`, `created_at`, `updated_at`) VALUES (534839316, 'Cappuccino', 500, 'Kávé', '2026-12-01 16:50:18.897904', '2026-12-01 16:50:18.897904'), (1007228062, 'Latte', 600, 'Kávé', '2026-12-01 16:50:18.897904', '2026-12-01 16:50:18.897904'), (493656778, 'Croissant', 800, 'Péksütemény', '2026-12-01 16:50:18.897904', '2026-12-01 16:50:18.897904');
+INSERT INTO `users` (`id`, `name`, `email`, `encrypted_password`, `salt`, `phone`, `birth_date`, `bio`, `points`, `created_at`, `updated_at`) VALUES (559726263, 'Kovács Anna', 'anna@example.com', 'ce0ddb3e160be04d2410f2bf66737dc0d890576a', 'teszt_salt_123456', '+36 30 123 4567', '1998-05-12', 'Kávérajongó tesztfelhasználó', 10, '2026-12-01 16:50:18.900299', '2026-12-01 16:50:18.900299'), (227187770, 'Nagy Béla', 'bela@example.com', '05d015eec5bf150f4661394eded81aa38367e056', 'teszt_salt_123456', '+36 20 987 6543', '1995-03-20', 'Espresso kedvelő', 3, '2026-12-01 16:50:18.900299', '2026-12-01 16:50:18.900299')[0m
+  [1m[35m (0.3ms)[0m  [1m[35mSET FOREIGN_KEY_CHECKS = 1[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------
+OrderTest: test_subtotal_and_calculated_total_compute_correctly
+---------------------------------------------------------------
+  [1m[36mOrder Load (0.6ms)[0m  [1m[34mSELECT `orders`.* FROM `orders` WHERE `orders`.`id` = 816554656 LIMIT 1[0m
+  [1m[36mOrderItem Load (0.8ms)[0m  [1m[34mSELECT `order_items`.* FROM `order_items` WHERE `order_items`.`order_id` = 816554656[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------------------
+OrderTest: test_current_cart_for_returns_existing_cart_or_creates_a_new_one
+---------------------------------------------------------------------------
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 559726263 LIMIT 1[0m
+  [1m[36mOrder Load (1.0ms)[0m  [1m[34mSELECT `orders`.* FROM `orders` WHERE `orders`.`user_id` = 559726263 AND `orders`.`status` = 'cart' LIMIT 1[0m
+  [1m[36mOrder Load (0.4ms)[0m  [1m[34mSELECT `orders`.* FROM `orders` WHERE `orders`.`id` = 552982329 LIMIT 1[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 227187770 LIMIT 1[0m
+  [1m[36mOrder Load (0.6ms)[0m  [1m[34mSELECT `orders`.* FROM `orders` WHERE `orders`.`user_id` = 227187770 AND `orders`.`status` = 'cart' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mOrder Create (1.1ms)[0m  [1m[32mINSERT INTO `orders` (`user_id`, `order_number`, `total_price`, `discount`, `notes`, `payment_method`, `estimated_time`, `created_at`, `updated_at`, `status`) VALUES (227187770, '#FMK-2026-674', NULL, 0, NULL, NULL, '15-20 perc', '2026-12-01 16:50:18.985240', '2026-12-01 16:50:18.985240', 'cart') RETURNING `id`[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN[0m
+-------------------------------
+ProductTest: test_valid_product
+-------------------------------
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT `products`.* FROM `products` WHERE `products`.`id` = 534839316 LIMIT 1[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------------
+ProductTest: test_product_requires_name_and_non-negative_price
+--------------------------------------------------------------
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+------------------------------------
+OrderItemTest: test_valid_order_item
+------------------------------------
+  [1m[36mOrderItem Load (0.5ms)[0m  [1m[34mSELECT `order_items`.* FROM `order_items` WHERE `order_items`.`id` = 65450664 LIMIT 1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------
+OrderItemTest: test_quantity_must_be_greater_than_zero
+------------------------------------------------------
+  [1m[36mOrder Load (0.5ms)[0m  [1m[34mSELECT `orders`.* FROM `orders` WHERE `orders`.`id` = 552982329 LIMIT 1[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT `products`.* FROM `products` WHERE `products`.`id` = 1007228062 LIMIT 1[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------
+UserTest: test_valid_user_with_fixture_data
+-------------------------------------------
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 559726263 LIMIT 1[0m
+  [1m[36mUser Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM `users` WHERE `users`.`email` = 'anna@example.com' AND `users`.`id` != 559726263 LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------
+UserTest: test_email_must_be_unique
+-----------------------------------
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 559726263 LIMIT 1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM `users` WHERE `users`.`email` = 'anna@example.com' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------------
+UserTest: test_user_invalid_without_name_or_email
+-------------------------------------------------
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM `users` WHERE `users`.`email` IS NULL LIMIT 1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------------------
+UserTest: test_password_confirmation_must_match
+-----------------------------------------------
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM `users` WHERE `users`.`email` = 'elek@example.com' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------------------------------------------------------
+UserTest: test_authentication_succeeds_with_valid_credentials_and_fails_with_wrong_password
+-------------------------------------------------------------------------------------------
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`email` = 'anna@example.com' LIMIT 1[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`id` = 559726263 LIMIT 1[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`email` = 'anna@example.com' LIMIT 1[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT `users`.* FROM `users` WHERE `users`.`email` = 'nincsilyen@example.com' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
